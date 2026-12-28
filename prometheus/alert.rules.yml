@@ -26,7 +26,7 @@ groups:
           summary: "Less than 10% memory available on {{ $labels.instance }}"
 
       - alert: LowDiskSpace
-        expr: node_filesystem_avail_bytes{fstype!~"tmpfs|overlay"} / node_filesystem_size_bytes{fstype!~"tmpfs|overlay"} * 100 < 15
+        expr: node_filesystem_avail_bytes{fstype!~"tmpfs|overlay" ,mountpoint!~"/usr/src/.*"} / node_filesystem_size_bytes{fstype!~"tmpfs|overlay" ,mountpoint!~"/usr/src/.*"} * 100 < 15
         for: 10m
         labels:
           severity: warning
