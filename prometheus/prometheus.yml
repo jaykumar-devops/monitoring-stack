@@ -16,3 +16,8 @@ scrape_configs:
   - job_name: cicd-practice
     static_configs:
       - targets: ['demo-app:8080']
+
+alerting:
+  alertmanagers:
+    - static_configs:
+        - targets: ['alertmanager:9093']
